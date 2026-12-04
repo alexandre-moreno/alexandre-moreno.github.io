@@ -1,1 +1,1646 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Alexandre Moreno — Principal AI Product Builder & Systems Architect. Multi-agent systems, MCP, Python, cloud data pipelines, and real-time pricing engines.">
+<meta name="author" content="Alexandre Moreno">
+<link rel="alternate" hreflang="pt-BR" href="https://alexandre-moreno.github.io/" />
+<link rel="alternate" hreflang="en" href="https://alexandre-moreno.github.io/en/" />
+<title>alexandre.moreno | AI Engineering, Data &amp; Systems Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #09090B;
+    --bg-secondary: #141417;
+    --bg-elevated: #1E1E22;
+    --accent-main: #D98A5F;
+    --accent-main-hover: #E5A07A;
+    --signal-green: #22C55E;
+    --signal-red: #EF4444;
+    --text-white: #FAFAFA;
+    --text-muted: #A1A1AA;
+    --text-dim: #8E8E93;
+    --border-subtle: #27272A;
+    --border-strong: #3F3F46;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-white);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-white);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  section {
+    padding: clamp(3.5rem, 6.5vw, 5.25rem) 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  /* ==================== STICKY NAVBAR ==================== */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(9, 9, 11, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-white);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-prompt {
+    color: var(--accent-main);
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav-links a:not(.lang-pill) {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 3px;
+    transition: color 200ms ease-out;
+  }
+
+  .nav-links a:not(.lang-pill)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1.5px;
+    background-color: var(--accent-main);
+    transition: width 220ms ease-out;
+  }
+
+  .nav-links a:not(.lang-pill):hover {
+    color: var(--accent-main);
+  }
+
+  .nav-links a:not(.lang-pill):hover::after {
+    width: 100%;
+  }
+
+  .lang-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-main);
+    background-color: rgba(217, 138, 95, 0.12);
+    border: 1px solid rgba(217, 138, 95, 0.45);
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+
+  .lang-pill:hover {
+    background-color: rgba(217, 138, 95, 0.24);
+    border-color: var(--accent-main);
+  }
+
+  .lang-pill-mobile {
+    display: none;
+  }
+
+  /* ==================== BUTTONS ==================== */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--accent-main);
+    color: #09090B;
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 200ms ease-out, transform 200ms ease-out;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-main-hover);
+  }
+
+  .btn-primary:active {
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: var(--text-white);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 11px 20px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-strong);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--accent-main);
+  }
+
+  /* ==================== HERO ==================== */
+  .hero-section {
+    padding: clamp(3.5rem, 6vw, 5rem) 0;
+  }
+
+  .hero-header-block {
+    max-width: 960px;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-main);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.1rem;
+    display: inline-block;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 4.1vw, 3.3rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    color: var(--text-white);
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-title span {
+    color: var(--accent-main);
+  }
+
+  .hero-bio {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 76ch;
+    margin-bottom: 2.1rem;
+  }
+
+  .hero-bio strong {
+    color: var(--text-white);
+    font-weight: 600;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  /* ==================== CORPORATE LOGOS ==================== */
+  .company-brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background-color: #09090B;
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ==================== SECTION HEADERS ==================== */
+  .sec-header {
+    margin-bottom: 2.75rem;
+  }
+
+  .sec-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-main);
+    margin-bottom: 0.45rem;
+    display: block;
+    letter-spacing: 0.04em;
+  }
+
+  .sec-h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-white);
+  }
+
+  /* ==================== TRACK RECORD & CREDENTIALS ==================== */
+  .two-col-split {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .exp-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .exp-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem 1.65rem;
+    transition: border-color 200ms ease-out;
+  }
+
+  .exp-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .exp-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .exp-company {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-white);
+  }
+
+  .exp-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-main);
+  }
+
+  .exp-role {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: var(--text-muted);
+  }
+
+  .exp-bullets li {
+    padding-left: 1.05rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--accent-main);
+  }
+
+  .exp-bullets strong {
+    color: var(--text-white);
+    font-weight: 600;
+  }
+
+  .stack-panel {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .panel-group-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-main);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tech-badge {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-strong);
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: border-color 200ms ease-out, color 200ms ease-out;
+  }
+
+  .tech-badge:hover {
+    border-color: var(--accent-main);
+    color: var(--accent-main);
+  }
+
+  .edu-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .edu-entry {
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: border-color 200ms ease-out;
+  }
+
+  .edu-entry:hover {
+    border-left-color: var(--accent-main);
+  }
+
+  .edu-inst {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-white);
+  }
+
+  .edu-course {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ==================== CASE STUDIES ==================== */
+  .cases-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .exec-case-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: start;
+    transition: border-color 200ms ease-out;
+  }
+
+  .exec-case-card:hover {
+    border-color: var(--accent-main);
+  }
+
+  .case-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-main);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .case-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 1.15rem;
+    line-height: 1.3;
+  }
+
+  .case-narrative {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1.35rem;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--text-muted);
+  }
+
+  .case-narrative strong.label {
+    color: var(--text-white);
+    font-weight: 600;
+  }
+
+  .case-narrative strong.accent {
+    color: var(--accent-main);
+    font-weight: 600;
+  }
+
+  .case-impact-box {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .impact-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+  }
+
+  .impact-kpi-main {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--accent-main);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .impact-breakdown {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.85rem;
+    line-height: 1.48;
+    color: var(--text-muted);
+  }
+
+  .impact-breakdown li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .impact-breakdown span.metric-val {
+    font-weight: 700;
+    color: var(--text-white);
+  }
+
+  .impact-breakdown span.metric-origin {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+  }
+
+  /* ==================== CTA FOOTER ==================== */
+  .cta-box {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .cta-text h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 0.4rem;
+  }
+
+  .cta-text p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ==================== ENTRY ANIMATIONS ==================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 400ms ease-out, transform 400ms ease-out;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+  @media screen and (max-width: 900px) {
+    .two-col-split,
+    .exec-case-card {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .exec-case-card {
+      padding: 1.5rem;
+    }
+
+    .cta-box {
+      padding: 1.75rem;
+    }
+  }
+
+  .mobile-more-btn {
+    display: none;
+  }
+  @media (min-width: 601px), print {
+    .mobile-extra {
+      display: block !important;
+    }
+    .case-narrative > .mobile-extra {
+      display: flex !important;
+      gap: 0.85rem !important;
+    }
+    #older-exps > .mobile-extra {
+      display: flex !important;
+      gap: 1.4rem !important;
+    }
+    #stack-extra-group > .mobile-extra {
+      display: flex !important;
+      gap: 1.75rem !important;
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    .container {
+      padding: 0 1rem;
+    }
+
+    .nav-inner {
+      padding: 0.7rem 1rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .brand {
+      font-size: 0.94rem;
+    }
+
+    .nav-links {
+      display: none !important;
+    }
+
+    .lang-pill-mobile {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    section {
+      padding: 1.75rem 0;
+    }
+
+    .hero-section {
+      padding: 1.45rem 0 1.85rem 0;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      line-height: 1.42;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title {
+      font-size: 1.52rem;
+      line-height: 1.22;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-bio {
+      font-size: 0.94rem;
+      line-height: 1.56;
+      margin-bottom: 1.05rem;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      width: 100%;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-ghost {
+      width: 100%;
+      padding: 10px 10px;
+      font-size: 0.84rem;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .sec-header {
+      margin-bottom: 1.15rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .sec-h2 {
+      font-size: 1.26rem;
+      line-height: 1.26;
+    }
+
+    .exp-timeline,
+    .cases-grid {
+      gap: 0.9rem;
+    }
+
+    .exp-card,
+    .stack-panel,
+    .exec-case-card,
+    .cta-box {
+      padding: 1rem;
+    }
+
+    .exp-top {
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .brand-emblem {
+      width: 28px;
+      height: 28px;
+    }
+
+    .exp-company {
+      font-size: 1.02rem;
+    }
+
+    .exp-period {
+      font-size: 0.76rem;
+    }
+
+    .exp-role {
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+      line-height: 1.42;
+    }
+
+    .exp-bullets {
+      font-size: 0.9rem;
+      line-height: 1.52;
+      gap: 0.48rem;
+    }
+
+    .exp-bullets li {
+      padding-left: 0.85rem;
+    }
+
+    .mobile-collapsible.collapsed .mobile-extra {
+      display: none !important;
+    }
+
+    .mobile-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+      background-color: rgba(217, 138, 95, 0.12);
+      border: 1px solid rgba(217, 138, 95, 0.45);
+      color: var(--accent-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 180ms ease-out, border-color 180ms ease-out;
+    }
+
+    .mobile-more-btn:active {
+      background-color: rgba(217, 138, 95, 0.22);
+      border-color: var(--accent-main);
+    }
+
+    .mobile-more-btn .btn-plus {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background-color: var(--accent-main);
+      color: #09090B;
+      font-size: 0.85rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .stack-panel {
+      gap: 1.05rem;
+    }
+
+    .panel-group-title {
+      font-size: 0.76rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tech-badge {
+      font-size: 0.76rem;
+      padding: 4px 8.5px;
+    }
+
+    .edu-list {
+      gap: 0.6rem;
+    }
+
+    .edu-inst {
+      font-size: 0.88rem;
+    }
+
+    .edu-course {
+      font-size: 0.82rem;
+    }
+
+    .exec-case-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .case-impact-box {
+      padding: 0.85rem 0.95rem;
+      gap: 0.5rem;
+      border-color: var(--border-strong);
+    }
+
+    .impact-header {
+      font-size: 0.72rem;
+    }
+
+    .impact-kpi-main {
+      font-size: 1.15rem;
+    }
+
+    .impact-breakdown {
+      font-size: 0.86rem;
+      line-height: 1.46;
+      padding-top: 0.6rem;
+      gap: 0.5rem;
+    }
+
+    .impact-breakdown span.metric-origin {
+      font-size: 0.8rem;
+    }
+
+    .case-kicker {
+      font-size: 0.73rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .case-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.65rem;
+      line-height: 1.28;
+    }
+
+    .case-narrative {
+      font-size: 0.9rem;
+      line-height: 1.52;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-text h2 {
+      font-size: 1.16rem;
+    }
+
+    .cta-text p {
+      font-size: 0.86rem;
+    }
+
+    .cta-buttons {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .cta-buttons .btn-primary,
+    .cta-buttons .btn-ghost {
+      width: 100%;
+      padding: 10px 10px;
+      font-size: 0.84rem;
+      justify-content: center;
+    }
+  }
+
+  /* ==================== PRINT / PDF ==================== */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 11mm 13mm;
+    }
+
+    html, body {
+      background-color: #FFFFFF !important;
+      color: #18181B !important;
+      font-size: 10.5pt !important;
+      line-height: 1.42 !important;
+    }
+
+    .container {
+      max-width: 100% !important;
+      padding: 0 !important;
+    }
+
+    .navbar, .btn-ghost, .btn-primary, .hero-actions, .cta-buttons, #contact {
+      display: none !important;
+    }
+
+    .print-contact-header {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4pt 12pt;
+      padding-bottom: 7pt;
+      margin-bottom: 9pt;
+      border-bottom: 1.5px solid #18181B;
+      font-size: 8.8pt;
+      color: #3F3F46;
+    }
+
+    .print-contact-header strong {
+      font-size: 11pt;
+      color: #18181B;
+    }
+
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    section {
+      padding: 12pt 0 !important;
+      border-bottom: 1px solid #E4E4E7 !important;
+    }
+
+    section:last-of-type,
+    #projects {
+      border-bottom: none !important;
+    }
+
+    .hero-section {
+      padding: 0 0 12pt 0 !important;
+    }
+
+    .eyebrow, .sec-kicker, .case-kicker, .exp-period, .panel-group-title, .impact-kpi-main, .hero-title span {
+      color: #9A3412 !important;
+    }
+
+    .hero-title {
+      font-size: 18pt !important;
+      line-height: 1.18 !important;
+      color: #18181B !important;
+      margin-bottom: 6pt !important;
+    }
+
+    .hero-bio {
+      font-size: 9.8pt !important;
+      line-height: 1.48 !important;
+      color: #3F3F46 !important;
+      margin-bottom: 8pt !important;
+      max-width: 100% !important;
+    }
+
+    .hero-bio strong,
+    .exp-company,
+    .exp-bullets strong,
+    .case-title,
+    .case-narrative strong.label,
+    .impact-breakdown span.metric-val,
+    .edu-inst,
+    .sec-h2 {
+      color: #18181B !important;
+    }
+
+    .sec-header {
+      margin-bottom: 8pt !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      break-after: avoid !important;
+      page-break-after: avoid !important;
+    }
+
+    .sec-h2 {
+      font-size: 13.5pt !important;
+    }
+
+    .two-col-split {
+      display: block !important;
+    }
+
+    .exp-timeline {
+      display: block !important;
+      margin-bottom: 10pt !important;
+    }
+
+    .exp-card {
+      background-color: #FFFFFF !important;
+      border: 1px solid #D4D4D8 !important;
+      padding: 9pt 11pt !important;
+      margin-bottom: 8pt !important;
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+    }
+
+    .exp-top, .exp-role {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .exp-bullets li {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .stack-panel {
+      background-color: #FFFFFF !important;
+      border: 1px solid #D4D4D8 !important;
+      padding: 9pt 11pt !important;
+      margin-bottom: 8pt !important;
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+    }
+
+    .stack-panel > div {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    .exec-case-card {
+      background-color: #FFFFFF !important;
+      border: 1px solid #D4D4D8 !important;
+      padding: 8pt 10pt !important;
+      margin-bottom: 7pt !important;
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+    }
+
+    .case-impact-box,
+    .case-narrative > div {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    .exp-role,
+    .exp-bullets,
+    .case-narrative,
+    .impact-breakdown,
+    .edu-course {
+      color: #3F3F46 !important;
+    }
+
+    .exp-bullets {
+      font-size: 9.2pt !important;
+      gap: 3.5pt !important;
+    }
+
+    .exp-bullets li::before {
+      background-color: #9A3412 !important;
+    }
+
+    .stack-panel {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 9pt 14pt !important;
+    }
+
+    #stack-extra-group,
+    #stack-extra-group > .mobile-extra,
+    #older-exps,
+    #older-exps > .mobile-extra {
+      display: contents !important;
+    }
+
+    .tech-badge {
+      background-color: #F4F4F5 !important;
+      border: 1px solid #D4D4D8 !important;
+      color: #27272A !important;
+      font-size: 7.8pt !important;
+      padding: 2pt 5.5pt !important;
+    }
+
+    .cases-grid {
+      display: block !important;
+    }
+
+    .exec-case-card {
+      display: grid !important;
+      grid-template-columns: 1.2fr 0.8fr !important;
+      gap: 11pt !important;
+    }
+
+    .case-title {
+      font-size: 11pt !important;
+      margin-bottom: 5pt !important;
+    }
+
+    .case-narrative {
+      font-size: 9pt !important;
+      margin-bottom: 7pt !important;
+      gap: 4pt !important;
+    }
+
+    .case-impact-box {
+      background-color: #FAFAF9 !important;
+      border: 1px solid #D4D4D8 !important;
+      padding: 8pt 9pt !important;
+      gap: 5pt !important;
+    }
+
+    .impact-header,
+    .impact-breakdown span.metric-origin {
+      color: #52525B !important;
+    }
+
+    .impact-kpi-main {
+      font-size: 11.5pt !important;
+    }
+
+    .impact-breakdown {
+      font-size: 8.5pt !important;
+      padding-top: 5pt !important;
+      gap: 4pt !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="nav-top-row">
+        <a href="#top" class="brand">
+          <span class="brand-prompt">&gt;_</span> alexandre.moreno
+        </a>
+        <a href="/" class="lang-pill lang-pill-mobile" title="Versão em Português">PT</a>
+      </div>
+      <div class="nav-links">
+        <a href="#experience">Track Record</a>
+        <a href="#stack">Skills &amp; Education</a>
+        <a href="#projects">Case Studies</a>
+        <a href="#contact">Contact</a>
+        <a href="/" class="lang-pill" title="Versão em Português">PT</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- 1. Positioning -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="print-contact-header" style="display:none;">
+          <div><strong>Alexandre Moreno</strong> &bull; São Paulo, Brazil (GMT-3)</div>
+          <div>+55 (11) 99942-6168 &bull; alexandre.silva-moreno@outlook.com &bull; alexandre-moreno.github.io/en/</div>
+        </div>
+        <div class="hero-header-block reveal visible">
+          <span class="eyebrow">PRINCIPAL AI PRODUCT BUILDER &amp; SYSTEMS ARCHITECT &bull; DATA, PRICING &amp; BUSINESS &bull; 20+ YEARS</span>
+          <h1 class="hero-title">Predictive, prescriptive, and <span>generative AI engineering</span> tied to real business outcomes.</h1>
+          <p class="hero-bio">
+            Hands-on AI Product Builder and Systems Architect focused on taking <strong>digital products, data platforms, machine learning, pricing engines, and multi-agent systems</strong> from initial discovery to production scale. I build <strong>hybrid and agentic engineering workflows</strong>—combining Python, MCP, LangGraph, CrewAI, and grounded RAG—to validate hypotheses fast, cut engineering overhead, and protect operating margins.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              Get in Touch
+            </a>
+            <button class="btn-ghost" onclick="window.print()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Export PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Track Record & Credentials -->
+    <section id="experience">
+      <div class="container">
+        <div class="sec-header reveal">
+          <span class="sec-kicker">01 / TRACK RECORD &amp; CREDENTIALS</span>
+          <h2 class="sec-h2">Connecting technology, unit costs, and P&amp;L impact</h2>
+        </div>
+
+        <div class="two-col-split">
+          <div class="exp-timeline">
+            <article class="exp-card reveal">
+              <div class="exp-top">
+                <div class="company-brand-row">
+                  <span class="brand-emblem" title="Synapse">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 16L10.5 9.5L14 13.5L18 7.5" stroke="#D98A5F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7.5" r="2" fill="#D98A5F"/></svg>
+                  </span>
+                  <span class="exp-company">Synapse</span>
+                </div>
+                <span class="exp-period">2026 &ndash; Present</span>
+              </div>
+              <div class="exp-role">Product, Costing &amp; Digital Transformation Lead</div>
+              <ul class="exp-bullets">
+                <li>Working across <strong>industrial manufacturing</strong>, connecting sales, engineering, and cost-accounting teams into a single workflow to speed up quoting and protect order margins.</li>
+                <li>Architected a <strong>CPQ and unit-P&amp;L calculation engine</strong> in Python with automated raw-material validation, tax rules (IPI and Simples Nacional), and real-time net margin tracking—cutting quote turnaround from <strong>3 days down to real time</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="exp-card reveal">
+              <div class="exp-top">
+                <div class="company-brand-row">
+                  <span class="brand-emblem" style="background-color:#EC7000; border-color:#EC7000;" title="Itaú Unibanco &amp; Rede">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><text x="12" y="15.5" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">itaú</text></svg>
+                  </span>
+                  <span class="exp-company">Itaú Unibanco &amp; Rede</span>
+                </div>
+                <span class="exp-period">2011 &ndash; 2026 &bull; 15 years</span>
+              </div>
+              <div class="exp-role">Principal AI &amp; Revenue Systems Architect (Payments &amp; Pricing) / Senior Product &amp; Analytics Lead</div>
+              <ul class="exp-bullets">
+                <li><strong>Multi-Agent Architecture &amp; Software Engineering:</strong> Led solution engineering and built a <strong>4-agent system wired via MCP in Python</strong> (CrewAI, LangGraph, and Microsoft Copilot Studio) grounded in curated <strong>business Knowledge Bases with RAG</strong> to prevent hallucinations and enforce corporate rules. Qualified ROI before dev handoff, mapped system dependencies, and generated ready-to-build specs—saving <strong>millions in IT budget</strong>.</li>
+                <li><strong>Payments Scale &amp; Corporate Automation:</strong> Designed acquiring solutions, dynamic pricing engines (interchange, card scheme fees, and on-us/off-us routing), and receivables anticipation—scaling monthly volume from <strong>R$ 200K to R$ 20B</strong> (expanding from <strong>2 to 70+ enterprise accounts</strong>, <strong>35%+ market share</strong>, and <strong>110M+ monthly transactions</strong>) while cutting large-deal quoting SLA by <strong>70%</strong>.</li>
+                <li><strong>SOX Audit Controls &amp; Cash Recovery:</strong> Built automated billing guardrails that brought regulatory audit findings (SOX) down from <strong>14 to 1</strong>, alongside fee audits and the self-service renegotiation portal (<em>Portal Renegocie</em>) recovering <strong>R$ 27M+ directly to cash</strong>.</li>
+                <li><strong>P&amp;L Consolidation &amp; AWS Cloud:</strong> Engineered institutional P&amp;L consolidation pipelines (Private Bank Brazil/International, Funds, and Wholesale) and migrated legacy workloads to AWS, consolidating <strong>83 batch routines into 8 clean pipelines</strong>.</li>
+              </ul>
+            </article>
+
+            <div class="mobile-collapsible collapsed" id="older-exps">
+              <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.95rem;">
+            <article class="exp-card reveal">
+              <div class="exp-top">
+                <div class="company-brand-row">
+                  <span class="brand-emblem" style="background-color:#EC0000; border-color:#EC0000;" title="Banco Santander">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5c-1.8 2.2-1.8 4 0 5.8 1.8 1.8 1.8 3.6 0 5.8M8 7.5c-1.4 1.7-1.4 3.2 0 4.6 1.4 1.4 1.4 2.9 0 4.6M16 7.5c-1.4 1.7-1.4 3.2 0 4.6 1.4 1.4 1.4 2.9 0 4.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="exp-company">Banco Santander</span>
+                </div>
+                <span class="exp-period">2008 &ndash; 2011 &bull; 3 years</span>
+              </div>
+              <div class="exp-role">Systems &amp; Data Engineering Analyst</div>
+              <ul class="exp-bullets">
+                <li>Built the <strong>legal-order workflow platform</strong> (.NET and SQL) to execute court-ordered account freezes within strict statutory deadlines, eliminating multi-billion-dollar regulatory fine exposure.</li>
+                <li>Engineered core-banking cash reconciliation pipelines and RPA routines that cut manual operational processing time by <strong>70%</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="exp-card reveal">
+              <div class="exp-top">
+                <div class="company-brand-row">
+                  <span class="brand-emblem" style="background-color:#003478; border-color:#3B82F6;" title="Ford Motor Company">
+                    <svg width="26" height="20" viewBox="0 0 32 20" fill="none"><ellipse cx="16" cy="10" rx="14" ry="7.5" stroke="#FFFFFF" stroke-width="1.2"/><text x="16" y="13" fill="#FFFFFF" font-family="Georgia, serif" font-size="8.5" font-style="italic" font-weight="700" text-anchor="middle">Ford</text></svg>
+                  </span>
+                  <span class="exp-company">Ford Motor Company</span>
+                </div>
+                <span class="exp-period">2005 &ndash; 2008 &bull; 3 years</span>
+              </div>
+              <div class="exp-role">Systems Developer &amp; BI Analyst</div>
+              <ul class="exp-bullets">
+                <li>Architected the CKD automotive export/import logistics system, delivering <strong>over US$ 3M in direct freight and operational savings</strong>.</li>
+                <li>Rolled out the manufacturing <em>Balanced Scorecard</em> and built the industrial asset-damage tracking and corporate scrap-auction platform.</li>
+              </ul>
+            </article>
+
+            <article class="exp-card reveal">
+              <div class="exp-top">
+                <div class="company-brand-row">
+                  <span class="brand-emblem" style="background-color:#DA291C; border-color:#DA291C;" title="Camicado &amp; Claro">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="10" cy="13" r="5" stroke="#FFFFFF" stroke-width="2"/><line x1="15" y1="6" x2="18" y2="3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="9" x2="21" y2="8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="exp-company">Camicado &amp; Telecom Operations (Claro)</span>
+                </div>
+                <span class="exp-period">2002 &ndash; 2005 &bull; 3 years</span>
+              </div>
+              <div class="exp-role">Retail Payment Systems (SiTef), Server Infrastructure &amp; Tier-2 Support</div>
+              <ul class="exp-bullets">
+                <li>Deployed retail POS and electronic funds transfer systems (<strong>SiTef &amp; TEF</strong>) across stores (Camicado), managed <strong>Windows &amp; Novell</strong> servers, and handled critical Tier-2 infrastructure support for Claro telecom operations.</li>
+              </ul>
+            </article>
+              </div>
+              <button type="button" class="mobile-more-btn" data-show="Earlier roles (Santander, Ford &amp; Claro)" data-hide="Hide earlier roles" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> Earlier roles (Santander, Ford &amp; Claro)</button>
+            </div>
+          </div>
+
+          <aside class="stack-panel reveal" id="stack">
+            <div>
+              <h3 class="panel-group-title">AI Engineering</h3>
+              <div class="badge-row">
+                <span class="tech-badge">Generative AI &amp; Agents</span>
+                <span class="tech-badge">Predictive AI (ML &amp; SageMaker)</span>
+                <span class="tech-badge">Prescriptive AI &amp; Optimization</span>
+                <span class="tech-badge">MCP (Model Context Protocol)</span>
+                <span class="tech-badge">Multi-Agent Systems (A2A)</span>
+                <span class="tech-badge">LangGraph &amp; CrewAI</span>
+                <span class="tech-badge">Enterprise KBs &amp; RAG</span>
+                <span class="tech-badge">Tool Calling</span>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">AWS Bedrock</span>
+                <span class="tech-badge">OpenAI, Gemini &amp; Claude</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="panel-group-title">Product, Pricing &amp; Governance</h3>
+              <div class="badge-row">
+                <span class="tech-badge">0-to-1 Discovery &amp; PMF</span>
+                <span class="tech-badge">Product Strategy &amp; Scaling</span>
+                <span class="tech-badge">Payments &amp; Acquiring</span>
+                <span class="tech-badge">Dynamic Pricing</span>
+                <span class="tech-badge">CPQ &amp; Unit P&amp;L Architecture</span>
+                <span class="tech-badge">Hybrid &amp; Agentic Squads</span>
+                <span class="tech-badge">SOX Audit &amp; Internal Controls</span>
+              </div>
+            </div>
+
+            <div class="mobile-collapsible collapsed" id="stack-extra-group">
+              <div class="mobile-extra" style="display:flex; flex-direction:column; gap:1rem;">
+            <div>
+              <h3 class="panel-group-title">Data &amp; Cloud Engineering</h3>
+              <div class="badge-row">
+                <span class="tech-badge">SQL, Oracle, DB2 &amp; SAS</span>
+                <span class="tech-badge">AWS (S3, Lambda, EC2 &amp; QuickSight)</span>
+                <span class="tech-badge">Microsoft Azure</span>
+                <span class="tech-badge">Power BI, Tableau &amp; Alteryx</span>
+                <span class="tech-badge">REST APIs</span>
+                <span class="tech-badge">.NET, C# &amp; VBA</span>
+                <span class="tech-badge">SiTef &amp; TEF</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="panel-group-title">Education &amp; Certifications</h3>
+              <ul class="edu-list">
+                <li class="edu-entry">
+                  <span class="edu-inst">MBA USP / Esalq</span>
+                  <span class="edu-course">Data-Driven Growth &amp; Artificial Intelligence</span>
+                </li>
+                <li class="edu-entry">
+                  <span class="edu-inst">MBA USP / Esalq</span>
+                  <span class="edu-course">Cybersecurity &amp; Information Security</span>
+                </li>
+                <li class="edu-entry">
+                  <span class="edu-inst">Tera</span>
+                  <span class="edu-course">Product Manager &bull; Digital Product Leadership, Discovery &amp; PMF</span>
+                </li>
+                <li class="edu-entry">
+                  <span class="edu-inst">Saint Paul Business School</span>
+                  <span class="edu-course">Executive Business Program</span>
+                </li>
+                <li class="edu-entry">
+                  <span class="edu-inst">Amazon Web Services (AWS) &amp; Microsoft Azure</span>
+                  <span class="edu-course">AWS Certified Cloud Practitioner &amp; Cloud Architecture</span>
+                </li>
+                <li class="edu-entry">
+                  <span class="edu-inst">DeepLearning.AI</span>
+                  <span class="edu-course">Artificial Intelligence &amp; Multi-Agent Systems</span>
+                </li>
+                <li class="edu-entry">
+                  <span class="edu-inst">Mastercard Academy</span>
+                  <span class="edu-course">Design Thinking &amp; Payments Innovation</span>
+                </li>
+                <li class="edu-entry">
+                  <span class="edu-inst">Data, Analytics &amp; BI Specialization</span>
+                  <span class="edu-course">Advanced SAS Programming, IBM Cognos, Oracle Business Objects, Tableau, Alteryx &amp; Hadoop/Hive</span>
+                </li>
+                <li class="edu-entry">
+                  <span class="edu-inst">B.S. in Information Technology (UNIP &amp; Uninove)</span>
+                  <span class="edu-course">Systems Analysis &amp; Internet/Network Infrastructure &bull; Fluent English</span>
+                </li>
+              </ul>
+            </div>
+              </div>
+              <button type="button" class="mobile-more-btn" data-show="see more" data-hide="see less" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> see more</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Case Studies -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-header reveal">
+          <span class="sec-kicker">02 / PROBLEM, ARCHITECTURE &amp; FINANCIAL IMPACT</span>
+          <h2 class="sec-h2">Case studies &amp; where the numbers come from</h2>
+        </div>
+
+        <div class="cases-grid">
+
+          <!-- Case 01 -->
+          <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-01">
+            <div>
+              <span class="case-kicker">01 / GENERATIVE AI &amp; MULTI-AGENT WORKFLOW &bull; ITAÚ UNIBANCO &amp; REDE</span>
+              <h3 class="case-title">End-to-end agentic ecosystem from demand qualification to engineering handoff</h3>
+              <div class="case-narrative">
+                <div><strong class="label">Context &amp; bottleneck:</strong> Demands were entering solution design and engineering sprints without strict ROI validation or upfront architectural dependency mapping, causing rework and misallocated IT budget.</div>
+                <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div><strong class="accent">Collaborative architecture &amp; Knowledge Bases (KBs):</strong> Leading solution engineering, I wired <strong>4 specialized agents via MCP (Model Context Protocol)</strong>: a <strong>Discovery Agent</strong> (scope &amp; user journeys), a <strong>Feasibility &amp; ROI Agent</strong> (financial business case), an <strong>Architecture &amp; Risk Agent</strong> (system dependencies), and a <strong>Technical Memory Agent</strong>. The entire workflow was anchored in curated <strong>enterprise Knowledge Bases with RAG</strong>, ensuring grounded, traceable, and <strong>hallucination-free</strong> specs prior to executive approval and dev handoff.</div>
+              </div>
+              <div class="badge-row">
+                <span class="tech-badge">Collaborative Agents</span>
+                <span class="tech-badge">Grounded RAG KBs</span>
+                <span class="tech-badge">MCP (Model Context Protocol)</span>
+                <span class="tech-badge">LangGraph &amp; CrewAI</span>
+                <span class="tech-badge">Copilot Studio &amp; Python</span>
+                <span class="tech-badge">Human-in-the-Loop</span>
+              </div>
+              </div>
+            </div>
+
+            <div class="case-impact-box">
+              <div class="impact-header">Financial impact &amp; agent roles</div>
+              <div class="impact-kpi-main">Millions saved in IT budget</div>
+              <ul class="impact-breakdown mobile-extra">
+                <li>
+                  <span class="metric-val">Collaborative agents (discovery, ROI, architecture &amp; memory)</span>
+                  <span class="metric-origin">Exchange context via MCP to validate financial return and filter out low-ROI scopes before coding begins.</span>
+                </li>
+                <li>
+                  <span class="metric-val">Curated business Knowledge Bases with RAG</span>
+                  <span class="metric-origin">Anchor agents in real operating rules and legacy constraints, eliminating hallucinations in epics and acceptance criteria.</span>
+                </li>
+                <li>
+                  <span class="metric-val">Auditable executive governance</span>
+                  <span class="metric-origin">Formal leadership sign-off on risks, dependencies, and capacity prior to sprint commitment.</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="mobile-more-btn" data-show="see more" data-hide="see less" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> see more</button>
+          </article>
+
+          <!-- Case 02 -->
+          <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-02">
+            <div>
+              <span class="case-kicker">02 / MULTIMODAL AI &amp; REAL-TIME FRAUD PREVENTION &bull; CHECKGOLPE.AI</span>
+              <h3 class="case-title">Parallel multi-agent orchestration for real-time anti-fraud forensics</h3>
+              <div class="case-narrative">
+                <div><strong class="label">Context &amp; bottleneck:</strong> WhatsApp financial scams (tampered payment slips, fake bank call centers, account cloning, and phishing links) exploit victim urgency and cause irreversible losses before funds settle.</div>
+                <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div><strong class="accent">Agent architecture &amp; solution:</strong> Built from 0 to 1 in <strong>Python</strong> (LangGraph, CrewAI, OpenAI, Gemini, and Claude) with <strong>4 parallel specialist agents</strong>: a computer vision OCR agent for reading payment slips/screenshots, an audio &amp; social-engineering forensics agent, a domain &amp; corporate registry (CNPJ) validation agent, and a deterministic Arbiter Judge agent that consolidates evidence into a final verdict. Users forward a screenshot or voice note on WhatsApp and get a verdict in seconds—processed entirely in volatile RAM with zero data retention (LGPD/GDPR compliant).</div>
+              </div>
+              <div class="badge-row">
+                <span class="tech-badge">Multimodal Agents</span>
+                <span class="tech-badge">MCP &amp; Tool Calling</span>
+                <span class="tech-badge">LangGraph &amp; CrewAI</span>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Zero-Retention RAM (LGPD/GDPR)</span>
+              </div>
+              </div>
+            </div>
+
+            <div class="case-impact-box">
+              <div class="impact-header">Performance &amp; architecture metrics</div>
+              <div class="impact-kpi-main">Under 4 seconds per forensic verdict</div>
+              <ul class="impact-breakdown mobile-extra">
+                <li>
+                  <span class="metric-val">Parallel execution of 4 specialist agents</span>
+                  <span class="metric-origin">Source: simultaneous inspection of image, audio, URL reputation, and corporate registry in a single request.</span>
+                </li>
+                <li>
+                  <span class="metric-val">Zero sensitive data retention (LGPD/GDPR)</span>
+                  <span class="metric-origin">Source: volatile in-memory processing with immediate wipe upon verdict delivery.</span>
+                </li>
+                <li>
+                  <span class="metric-val">Preventive block before transfer settlement</span>
+                  <span class="metric-origin">Source: native WhatsApp delivery with zero app download friction.</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="mobile-more-btn" data-show="see more" data-hide="see less" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> see more</button>
+          </article>
+
+          <!-- Case 03 -->
+          <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-03">
+            <div>
+              <span class="case-kicker">03 / PREDICTIVE &amp; PRESCRIPTIVE AI IN PAYMENTS &bull; ITAÚ UNIBANCO &amp; REDE</span>
+              <h3 class="case-title">Enterprise acquiring scale &amp; automated corporate pricing</h3>
+              <div class="case-narrative">
+                <div><strong class="label">Context &amp; bottleneck:</strong> Large corporate deals required complex pricing across acquiring rates, card scheme fees, interchange, and receivables anticipation. Manual quoting inflated proposal turnaround SLAs, slowed deal closures, and exposed the bank to margin erosion or lost strategic accounts.</div>
+                <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div><strong class="accent">Architecture &amp; solution (predictive &amp; prescriptive AI):</strong> Engineered <strong>enterprise payment solutions</strong> (acquiring, dynamic interchange/scheme fee pass-through, on-us/off-us routing, and receivables anticipation) combining <strong>Predictive AI</strong> (Python and AWS SageMaker ML models for price elasticity and conversion propensity) with <strong>Prescriptive AI</strong> (automated rate and net-margin recommendation engine) embedded into the deal workflow.</div>
+              </div>
+              <div class="badge-row">
+                <span class="tech-badge">Payments &amp; Acquiring</span>
+                <span class="tech-badge">Dynamic Pricing</span>
+                <span class="tech-badge">Machine Learning (Python &amp; SageMaker)</span>
+                <span class="tech-badge">Quote Automation</span>
+              </div>
+              </div>
+            </div>
+
+            <div class="case-impact-box">
+              <div class="impact-header">Financial impact &amp; where the numbers come from</div>
+              <div class="impact-kpi-main">Scaled from R$ 200K to R$ 20B / month</div>
+              <ul class="impact-breakdown mobile-extra">
+                <li>
+                  <span class="metric-val">Expanded from 2 to 70+ Tier-1 enterprise accounts (35%+ share)</span>
+                  <span class="metric-origin">Source: new acquiring products and competitive dynamic pricing for large corporate accounts.</span>
+                </li>
+                <li>
+                  <span class="metric-val">110M+ monthly transactions</span>
+                  <span class="metric-origin">Source: consolidated transaction volume across major retail and industrial clients.</span>
+                </li>
+                <li>
+                  <span class="metric-val">70% reduction in large-deal quoting SLA</span>
+                  <span class="metric-origin">Source: end-to-end automation of margin simulation and pricing approvals.</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="mobile-more-btn" data-show="see more" data-hide="see less" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> see more</button>
+          </article>
+
+          <!-- Case 04 -->
+          <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-04">
+            <div>
+              <span class="case-kicker">04 / PRESCRIPTIVE AI, CPQ &amp; MARGIN ENGINEERING &bull; SYNAPSE</span>
+              <h3 class="case-title">Unifying sales, engineering, and costing with real-time unit P&amp;L</h3>
+              <div class="case-narrative">
+                <div><strong class="label">Context &amp; bottleneck:</strong> Industrial quoting relied on manual handoffs and disconnected spreadsheets across sales, engineering, and cost accounting—taking up to 3 days per quote and exposing orders to tax errors or margin leakage.</div>
+                <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div><strong class="accent">Architecture &amp; solution:</strong> Unified operations across three role-specific interfaces (<strong>Sales, Engineering, and Costing</strong>) connected via API to a central <strong>Python calculation engine</strong> that validates bill-of-materials inputs, applies tax rules (IPI and Simples Nacional), and computes <strong>net P&amp;L per order in real time</strong> before sign-off.</div>
+              </div>
+              <div class="badge-row">
+                <span class="tech-badge">Industrial Manufacturing</span>
+                <span class="tech-badge">CPQ Architecture</span>
+                <span class="tech-badge">Python Margin Engine</span>
+                <span class="tech-badge">Real-Time Net P&amp;L</span>
+              </div>
+              </div>
+            </div>
+
+            <div class="case-impact-box">
+              <div class="impact-header">Operational impact &amp; where the numbers come from</div>
+              <div class="impact-kpi-main">From 3 days to real time (protected margins)</div>
+              <ul class="impact-breakdown mobile-extra">
+                <li>
+                  <span class="metric-val">Zero latency between engineering and sales teams</span>
+                  <span class="metric-origin">Source: three operational front-ends consuming a single centralized cost and tax engine.</span>
+                </li>
+                <li>
+                  <span class="metric-val">Automated tax and margin guardrails per order</span>
+                  <span class="metric-origin">Source: real-time calculation of IPI, Simples Nacional, and industrial overhead before quoting.</span>
+                </li>
+                <li>
+                  <span class="metric-val">Pre-signature P&amp;L visibility</span>
+                  <span class="metric-origin">Source: immediate unit-economics breakdown for commercial leadership approval.</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="mobile-more-btn" data-show="see more" data-hide="see less" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> see more</button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-text">
+            <h2>Let&rsquo;s talk about AI engineering, data platforms, or product architecture.</h2>
+            <p>São Paulo, Brazil (GMT-3 &bull; EST/PST Overlap) &bull; +55 (11) 99942-6168 &bull; alexandre.silva-moreno@outlook.com</p>
+          </div>
+          <div class="cta-buttons">
+            <a href="mailto:alexandre.silva-moreno@outlook.com" class="btn-primary">Send Email</a>
+            <a href="tel:+5511999426168" class="btn-ghost">+55 (11) 99942-6168</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function toggleMobileCard(btn) {
+    const wrapper = btn.closest('.mobile-collapsible');
+    const isCollapsed = wrapper.classList.toggle('collapsed');
+    const showText = btn.getAttribute('data-show') || 'see more';
+    const hideText = btn.getAttribute('data-hide') || 'see less';
+    btn.innerHTML = isCollapsed
+      ? '<span class="btn-plus">+</span> ' + showText
+      : '<span class="btn-plus">&minus;</span> ' + hideText;
+  }
+</script>
+</body>
+</html>
