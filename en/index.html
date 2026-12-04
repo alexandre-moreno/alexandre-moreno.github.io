@@ -1,14 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Alexandre Moreno — Principal AI Product Builder & Systems Architect. Multi-agent systems, MCP, Python, cloud data pipelines, and real-time pricing engines.">
+<meta name="description" content="Alexandre Moreno — Principal AI Product Builder & Systems Architect. Production multi-agent systems, MCP servers, Python pricing engines, and executive BI.">
 <meta name="author" content="Alexandre Moreno">
 <link rel="alternate" hreflang="pt-BR" href="https://alexandre-moreno.github.io/" />
 <link rel="alternate" hreflang="en" href="https://alexandre-moreno.github.io/en/" />
-<title>alexandre.moreno | AI Engineering, Data &amp; Systems Architecture</title>
+<title>alexandre.moreno | Principal AI &amp; Systems Architect</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -252,7 +251,7 @@
     font-size: 1.08rem;
     line-height: 1.7;
     color: var(--text-muted);
-    max-width: 76ch;
+    max-width: 74ch;
     margin-bottom: 2.1rem;
   }
 
@@ -266,6 +265,47 @@
     flex-wrap: wrap;
     gap: 1rem;
     align-items: center;
+  }
+
+  /* ==================== ARCHITECTURE OVERLAY STRIP ==================== */
+  .overlay-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.15rem;
+    margin-top: 2.75rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .overlay-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem 1.35rem;
+  }
+
+  .overlay-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-main);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+
+  .overlay-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 0.4rem;
+  }
+
+  .overlay-desc {
+    font-size: 0.86rem;
+    line-height: 1.52;
+    color: var(--text-muted);
   }
 
   /* ==================== CORPORATE LOGOS ==================== */
@@ -368,7 +408,7 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.65rem;
     font-size: 0.91rem;
     line-height: 1.58;
     color: var(--text-muted);
@@ -602,11 +642,17 @@
     font-size: 1.45rem;
     font-weight: 700;
     color: var(--text-white);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
   }
 
-  .cta-text p {
-    font-size: 0.92rem;
+  .cta-sub {
+    font-size: 0.95rem;
+    color: var(--text-white);
+    margin-bottom: 0.45rem;
+  }
+
+  .cta-meta {
+    font-size: 0.88rem;
     color: var(--text-muted);
   }
 
@@ -631,9 +677,10 @@
   /* ==================== RESPONSIVE BREAKPOINTS ==================== */
   @media screen and (max-width: 900px) {
     .two-col-split,
-    .exec-case-card {
+    .exec-case-card,
+    .overlay-grid {
       grid-template-columns: 1fr;
-      gap: 1.75rem;
+      gap: 1.5rem;
     }
 
     .exec-case-card {
@@ -731,6 +778,16 @@
       font-size: 0.84rem;
       justify-content: center;
       text-align: center;
+    }
+
+    .overlay-grid {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      gap: 0.75rem;
+    }
+
+    .overlay-card {
+      padding: 0.95rem 1rem;
     }
 
     .sec-header {
@@ -994,7 +1051,7 @@
       padding: 0 0 12pt 0 !important;
     }
 
-    .eyebrow, .sec-kicker, .case-kicker, .exp-period, .panel-group-title, .impact-kpi-main, .hero-title span {
+    .eyebrow, .sec-kicker, .case-kicker, .exp-period, .panel-group-title, .impact-kpi-main, .hero-title span, .overlay-kicker {
       color: #9A3412 !important;
     }
 
@@ -1020,8 +1077,27 @@
     .case-narrative strong.label,
     .impact-breakdown span.metric-val,
     .edu-inst,
-    .sec-h2 {
+    .sec-h2,
+    .overlay-title {
       color: #18181B !important;
+    }
+
+    .overlay-grid {
+      margin-top: 8pt !important;
+      padding-top: 8pt !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 6pt !important;
+    }
+
+    .overlay-card {
+      background-color: #FFFFFF !important;
+      border: 1px solid #D4D4D8 !important;
+      padding: 6pt 8pt !important;
+    }
+
+    .overlay-desc {
+      font-size: 8.2pt !important;
+      color: #3F3F46 !important;
     }
 
     .sec-header {
@@ -1189,8 +1265,8 @@
       </div>
       <div class="nav-links">
         <a href="#experience">Track Record</a>
-        <a href="#stack">Skills &amp; Education</a>
-        <a href="#projects">Case Studies</a>
+        <a href="#stack">Stack &amp; Credentials</a>
+        <a href="#projects">Shipped Systems</a>
         <a href="#contact">Contact</a>
         <a href="/" class="lang-pill" title="Versão em Português">PT</a>
       </div>
@@ -1199,7 +1275,7 @@
 
   <main id="top">
 
-    <!-- 1. Positioning -->
+    <!-- 1. Positioning & Non-Invasive Overlay -->
     <section class="hero-section">
       <div class="container">
         <div class="print-contact-header" style="display:none;">
@@ -1207,10 +1283,10 @@
           <div>+55 (11) 99942-6168 &bull; alexandre.silva-moreno@outlook.com &bull; alexandre-moreno.github.io/en/</div>
         </div>
         <div class="hero-header-block reveal visible">
-          <span class="eyebrow">PRINCIPAL AI PRODUCT BUILDER &amp; SYSTEMS ARCHITECT &bull; DATA, PRICING &amp; BUSINESS &bull; 20+ YEARS</span>
-          <h1 class="hero-title">Predictive, prescriptive, and <span>generative AI engineering</span> tied to real business outcomes.</h1>
+          <span class="eyebrow">PRINCIPAL AI PRODUCT BUILDER &amp; SYSTEMS ARCHITECT &bull; 20+ YEARS IN PAYMENTS, DATA &amp; RISK</span>
+          <h1 class="hero-title">I build <span>production AI systems, MCP pipelines,</span> and pricing engines on top of your existing stack.</h1>
           <p class="hero-bio">
-            Hands-on AI Product Builder and Systems Architect focused on taking <strong>digital products, data platforms, machine learning, pricing engines, and multi-agent systems</strong> from initial discovery to production scale. I build <strong>hybrid and agentic engineering workflows</strong>—combining Python, MCP, LangGraph, CrewAI, and grounded RAG—to validate hypotheses fast, cut engineering overhead, and protect operating margins.
+            20+ years shipping mission-critical systems at Tier-1 banks and enterprises. I focus on <strong>reliability, latency, and unit economics</strong>: plugging stateful multi-agent workflows (Python, LangGraph, CrewAI, MCP) and deterministic pricing engines straight into your existing databases and ERPs. If a 20-line SQL query beats an LLM agent on cost and speed, I ship the SQL query.
           </p>
           <div class="hero-actions">
             <a href="#contact" class="btn-primary">
@@ -1223,6 +1299,25 @@
             </button>
           </div>
         </div>
+
+        <!-- Non-Invasive Overlay Architecture -->
+        <div class="overlay-grid reveal visible">
+          <div class="overlay-card">
+            <span class="overlay-kicker">Layer 01 &bull; Untouched</span>
+            <h2 class="overlay-title">Your Existing Stack &amp; Data</h2>
+            <p class="overlay-desc">PostgreSQL, Oracle, ERPs, GPS/expense logs, and internal APIs stay intact. Zero core migration and zero duplicate data entry.</p>
+          </div>
+          <div class="overlay-card">
+            <span class="overlay-kicker">Layer 02 &bull; AI &amp; Rule Core</span>
+            <h2 class="overlay-title">Governed Agents &amp; Deterministic Math</h2>
+            <p class="overlay-desc">LangGraph and MCP agents grounded in curated KBs, paired with Python pricing engines, tax guardrails, and human sign-off gates.</p>
+          </div>
+          <div class="overlay-card">
+            <span class="overlay-kicker">Layer 03 &bull; Shipped Output</span>
+            <h2 class="overlay-title">Production Apps &amp; Executive BI</h2>
+            <p class="overlay-desc">0-to-1 AI workflows, real-time quote simulators, Power BI / QuickSight scoreboards, and auditable unit economics in weeks.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1230,8 +1325,8 @@
     <section id="experience">
       <div class="container">
         <div class="sec-header reveal">
-          <span class="sec-kicker">01 / TRACK RECORD &amp; CREDENTIALS</span>
-          <h2 class="sec-h2">Connecting technology, unit costs, and P&amp;L impact</h2>
+          <span class="sec-kicker">01 / TRACK RECORD</span>
+          <h2 class="sec-h2">Production systems, unit economics, and scale</h2>
         </div>
 
         <div class="two-col-split">
@@ -1246,10 +1341,9 @@
                 </div>
                 <span class="exp-period">2026 &ndash; Present</span>
               </div>
-              <div class="exp-role">Product, Costing &amp; Digital Transformation Lead</div>
+              <div class="exp-role">Principal Product &amp; Pricing Systems Architect</div>
               <ul class="exp-bullets">
-                <li>Working across <strong>industrial manufacturing</strong>, connecting sales, engineering, and cost-accounting teams into a single workflow to speed up quoting and protect order margins.</li>
-                <li>Architected a <strong>CPQ and unit-P&amp;L calculation engine</strong> in Python with automated raw-material validation, tax rules (IPI and Simples Nacional), and real-time net margin tracking—cutting quote turnaround from <strong>3 days down to real time</strong>.</li>
+                <li><strong>Industrial CPQ &amp; Margin Engine:</strong> Built a central Python calculation engine connecting sales, engineering, and cost accounting via API. Validates BOM inputs, enforces multi-tier tax rules, and computes net order P&amp;L in real time, cutting quote turnaround from <strong>3 days to instant</strong>.</li>
               </ul>
             </article>
 
@@ -1263,12 +1357,12 @@
                 </div>
                 <span class="exp-period">2011 &ndash; 2026 &bull; 15 years</span>
               </div>
-              <div class="exp-role">Principal AI &amp; Revenue Systems Architect (Payments &amp; Pricing) / Senior Product &amp; Analytics Lead</div>
+              <div class="exp-role">Principal AI &amp; Revenue Systems Architect (Payments &amp; Pricing)</div>
               <ul class="exp-bullets">
-                <li><strong>Multi-Agent Architecture &amp; Software Engineering:</strong> Led solution engineering and built a <strong>4-agent system wired via MCP in Python</strong> (CrewAI, LangGraph, and Microsoft Copilot Studio) grounded in curated <strong>business Knowledge Bases with RAG</strong> to prevent hallucinations and enforce corporate rules. Qualified ROI before dev handoff, mapped system dependencies, and generated ready-to-build specs—saving <strong>millions in IT budget</strong>.</li>
-                <li><strong>Payments Scale &amp; Corporate Automation:</strong> Designed acquiring solutions, dynamic pricing engines (interchange, card scheme fees, and on-us/off-us routing), and receivables anticipation—scaling monthly volume from <strong>R$ 200K to R$ 20B</strong> (expanding from <strong>2 to 70+ enterprise accounts</strong>, <strong>35%+ market share</strong>, and <strong>110M+ monthly transactions</strong>) while cutting large-deal quoting SLA by <strong>70%</strong>.</li>
-                <li><strong>SOX Audit Controls &amp; Cash Recovery:</strong> Built automated billing guardrails that brought regulatory audit findings (SOX) down from <strong>14 to 1</strong>, alongside fee audits and the self-service renegotiation portal (<em>Portal Renegocie</em>) recovering <strong>R$ 27M+ directly to cash</strong>.</li>
-                <li><strong>P&amp;L Consolidation &amp; AWS Cloud:</strong> Engineered institutional P&amp;L consolidation pipelines (Private Bank Brazil/International, Funds, and Wholesale) and migrated legacy workloads to AWS, consolidating <strong>83 batch routines into 8 clean pipelines</strong>.</li>
+                <li><strong>End-to-End Agentic SDLC (Discovery to Devin):</strong> Wired 5 specialized agents via MCP in Python and Microsoft Copilot Studio (Discovery, ROI, Architecture, Governance, Technical Memory) over internal knowledge bases. Filtered low-ROI requests early and handed off specs straight to Devin for autonomous coding, cutting headcount overhead and outsourced dev hours.</li>
+                <li><strong>Enterprise Acquiring &amp; Dynamic Pricing:</strong> Architected acquiring products, dynamic interchange/scheme-fee pricing, and receivables anticipation. Scaled volume from <strong>US$ 40K to US$ 4B/month</strong> (2 to 70+ Tier-1 accounts, <strong>35%+ market share</strong>, <strong>110M+ monthly transactions</strong>) and cut enterprise quoting SLA by <strong>70%</strong>.</li>
+                <li><strong>SOX Guardrails &amp; Cash Recovery:</strong> Built automated billing controls across 210K+ audited transactions that dropped SOX audit findings from <strong>14 to 1</strong>, plus fee audits and a self-service renegotiation portal that recovered <strong>US$ 5.4M+ directly to cash</strong>.</li>
+                <li><strong>AWS Data Migration:</strong> Consolidated <strong>83 legacy batch jobs into 8 AWS pipelines</strong> and built institutional P&amp;L consolidation engines across Private Banking, Funds, and Wholesale.</li>
               </ul>
             </article>
 
@@ -1286,8 +1380,8 @@
               </div>
               <div class="exp-role">Systems &amp; Data Engineering Analyst</div>
               <ul class="exp-bullets">
-                <li>Built the <strong>legal-order workflow platform</strong> (.NET and SQL) to execute court-ordered account freezes within strict statutory deadlines, eliminating multi-billion-dollar regulatory fine exposure.</li>
-                <li>Engineered core-banking cash reconciliation pipelines and RPA routines that cut manual operational processing time by <strong>70%</strong>.</li>
+                <li><strong>Regulatory Compliance Workflow:</strong> Built the .NET/SQL engine for court-ordered account freezes under strict legal SLAs, eliminating multi-billion-dollar regulatory fine exposure.</li>
+                <li><strong>Core-Banking Reconciliation:</strong> Automated cash reconciliation and RPA routines, cutting manual processing time by <strong>70%</strong>.</li>
               </ul>
             </article>
 
@@ -1303,8 +1397,8 @@
               </div>
               <div class="exp-role">Systems Developer &amp; BI Analyst</div>
               <ul class="exp-bullets">
-                <li>Architected the CKD automotive export/import logistics system, delivering <strong>over US$ 3M in direct freight and operational savings</strong>.</li>
-                <li>Rolled out the manufacturing <em>Balanced Scorecard</em> and built the industrial asset-damage tracking and corporate scrap-auction platform.</li>
+                <li><strong>CKD Export/Import Logistics:</strong> Architected the automotive kit transport tracking system, cutting freight and operational costs by <strong>over US$ 3M</strong>.</li>
+                <li><strong>Manufacturing BI:</strong> Deployed plant Balanced Scorecards and an internal industrial scrap-auction platform.</li>
               </ul>
             </article>
 
@@ -1318,9 +1412,9 @@
                 </div>
                 <span class="exp-period">2002 &ndash; 2005 &bull; 3 years</span>
               </div>
-              <div class="exp-role">Retail Payment Systems (SiTef), Server Infrastructure &amp; Tier-2 Support</div>
+              <div class="exp-role">Retail Payment Systems (SiTef), Servers &amp; Tier-2 Support</div>
               <ul class="exp-bullets">
-                <li>Deployed retail POS and electronic funds transfer systems (<strong>SiTef &amp; TEF</strong>) across stores (Camicado), managed <strong>Windows &amp; Novell</strong> servers, and handled critical Tier-2 infrastructure support for Claro telecom operations.</li>
+                <li><strong>POS &amp; Infrastructure:</strong> Deployed retail card-payment routing (SiTef/TEF) across stores, managed Windows/Novell servers, and handled Tier-2 telecom infrastructure support.</li>
               </ul>
             </article>
               </div>
@@ -1330,47 +1424,46 @@
 
           <aside class="stack-panel reveal" id="stack">
             <div>
-              <h3 class="panel-group-title">AI Engineering</h3>
+              <h3 class="panel-group-title">AI &amp; Agent Stack</h3>
               <div class="badge-row">
-                <span class="tech-badge">Generative AI &amp; Agents</span>
-                <span class="tech-badge">Predictive AI (ML &amp; SageMaker)</span>
-                <span class="tech-badge">Prescriptive AI &amp; Optimization</span>
-                <span class="tech-badge">MCP (Model Context Protocol)</span>
-                <span class="tech-badge">Multi-Agent Systems (A2A)</span>
-                <span class="tech-badge">LangGraph &amp; CrewAI</span>
-                <span class="tech-badge">Enterprise KBs &amp; RAG</span>
-                <span class="tech-badge">Tool Calling</span>
                 <span class="tech-badge">Python</span>
-                <span class="tech-badge">AWS Bedrock</span>
-                <span class="tech-badge">OpenAI, Gemini &amp; Claude</span>
+                <span class="tech-badge">MCP Servers</span>
+                <span class="tech-badge">LangGraph &amp; CrewAI</span>
+                <span class="tech-badge">Grounded RAG &amp; KBs</span>
+                <span class="tech-badge">Evals, Guardrails &amp; Routing</span>
+                <span class="tech-badge">Tool Calling</span>
+                <span class="tech-badge">OpenAI, Claude &amp; Gemini</span>
+                <span class="tech-badge">AWS Bedrock &amp; SageMaker</span>
+                <span class="tech-badge">Microsoft Copilot Studio</span>
+                <span class="tech-badge">Devin SDLC Pipelines</span>
               </div>
             </div>
 
             <div>
-              <h3 class="panel-group-title">Product, Pricing &amp; Governance</h3>
+              <h3 class="panel-group-title">Architecture &amp; Domain</h3>
               <div class="badge-row">
-                <span class="tech-badge">0-to-1 Discovery &amp; PMF</span>
-                <span class="tech-badge">Product Strategy &amp; Scaling</span>
                 <span class="tech-badge">Payments &amp; Acquiring</span>
                 <span class="tech-badge">Dynamic Pricing</span>
-                <span class="tech-badge">CPQ &amp; Unit P&amp;L Architecture</span>
-                <span class="tech-badge">Hybrid &amp; Agentic Squads</span>
-                <span class="tech-badge">SOX Audit &amp; Internal Controls</span>
+                <span class="tech-badge">CPQ &amp; Unit P&amp;L Engines</span>
+                <span class="tech-badge">Zero-Timesheet Cost Allocation</span>
+                <span class="tech-badge">0-to-1 Production Builds</span>
+                <span class="tech-badge">SOX Audit &amp; Risk Controls</span>
+                <span class="tech-badge">Legacy Overlay Integration</span>
               </div>
             </div>
 
             <div class="mobile-collapsible collapsed" id="stack-extra-group">
               <div class="mobile-extra" style="display:flex; flex-direction:column; gap:1rem;">
             <div>
-              <h3 class="panel-group-title">Data &amp; Cloud Engineering</h3>
+              <h3 class="panel-group-title">Data &amp; Executive BI</h3>
               <div class="badge-row">
-                <span class="tech-badge">SQL, Oracle, DB2 &amp; SAS</span>
-                <span class="tech-badge">AWS (S3, Lambda, EC2 &amp; QuickSight)</span>
+                <span class="tech-badge">SQL, PostgreSQL, Oracle, DB2</span>
+                <span class="tech-badge">AWS (S3, Lambda, EC2, QuickSight)</span>
                 <span class="tech-badge">Microsoft Azure</span>
                 <span class="tech-badge">Power BI, Tableau &amp; Alteryx</span>
+                <span class="tech-badge">ETL &amp; GPS/ERP Telemetry</span>
                 <span class="tech-badge">REST APIs</span>
                 <span class="tech-badge">.NET, C# &amp; VBA</span>
-                <span class="tech-badge">SiTef &amp; TEF</span>
               </div>
             </div>
 
@@ -1386,32 +1479,20 @@
                   <span class="edu-course">Cybersecurity &amp; Information Security</span>
                 </li>
                 <li class="edu-entry">
-                  <span class="edu-inst">Tera</span>
-                  <span class="edu-course">Product Manager &bull; Digital Product Leadership, Discovery &amp; PMF</span>
+                  <span class="edu-inst">AWS Certified Cloud Practitioner</span>
+                  <span class="edu-course">AWS &amp; Microsoft Azure Cloud Architecture</span>
                 </li>
                 <li class="edu-entry">
-                  <span class="edu-inst">Saint Paul Business School</span>
-                  <span class="edu-course">Executive Business Program</span>
+                  <span class="edu-inst">DeepLearning.AI &amp; Tera</span>
+                  <span class="edu-course">Multi-Agent Systems &amp; Digital Product Leadership</span>
                 </li>
                 <li class="edu-entry">
-                  <span class="edu-inst">Amazon Web Services (AWS) &amp; Microsoft Azure</span>
-                  <span class="edu-course">AWS Certified Cloud Practitioner &amp; Cloud Architecture</span>
-                </li>
-                <li class="edu-entry">
-                  <span class="edu-inst">DeepLearning.AI</span>
-                  <span class="edu-course">Artificial Intelligence &amp; Multi-Agent Systems</span>
-                </li>
-                <li class="edu-entry">
-                  <span class="edu-inst">Mastercard Academy</span>
-                  <span class="edu-course">Design Thinking &amp; Payments Innovation</span>
-                </li>
-                <li class="edu-entry">
-                  <span class="edu-inst">Data, Analytics &amp; BI Specialization</span>
-                  <span class="edu-course">Advanced SAS Programming, IBM Cognos, Oracle Business Objects, Tableau, Alteryx &amp; Hadoop/Hive</span>
+                  <span class="edu-inst">Saint Paul Business School &amp; Mastercard Academy</span>
+                  <span class="edu-course">Executive Business &amp; Payments Innovation</span>
                 </li>
                 <li class="edu-entry">
                   <span class="edu-inst">B.S. in Information Technology (UNIP &amp; Uninove)</span>
-                  <span class="edu-course">Systems Analysis &amp; Internet/Network Infrastructure &bull; Fluent English</span>
+                  <span class="edu-course">Systems Analysis &amp; Network Infrastructure &bull; Fluent English</span>
                 </li>
               </ul>
             </div>
@@ -1423,12 +1504,12 @@
       </div>
     </section>
 
-    <!-- 3. Case Studies -->
+    <!-- 3. Shipped Systems (01 to 06) -->
     <section id="projects">
       <div class="container">
         <div class="sec-header reveal">
-          <span class="sec-kicker">02 / PROBLEM, ARCHITECTURE &amp; FINANCIAL IMPACT</span>
-          <h2 class="sec-h2">Case studies &amp; where the numbers come from</h2>
+          <span class="sec-kicker">02 / 01 TO 06 SHIPPED PRODUCTION SYSTEMS</span>
+          <h2 class="sec-h2">Architecture, constraints, and verified numbers</h2>
         </div>
 
         <div class="cases-grid">
@@ -1436,39 +1517,38 @@
           <!-- Case 01 -->
           <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-01">
             <div>
-              <span class="case-kicker">01 / GENERATIVE AI &amp; MULTI-AGENT WORKFLOW &bull; ITAÚ UNIBANCO &amp; REDE</span>
-              <h3 class="case-title">End-to-end agentic ecosystem from demand qualification to engineering handoff</h3>
+              <span class="case-kicker">01 / AGENTIC SDLC &bull; TIER-1 BANKING (ITAÚ UNIBANCO / REDE)</span>
+              <h3 class="case-title">End-to-end agentic SDLC: demand discovery to Devin via MCP</h3>
               <div class="case-narrative">
-                <div><strong class="label">Context &amp; bottleneck:</strong> Demands were entering solution design and engineering sprints without strict ROI validation or upfront architectural dependency mapping, causing rework and misallocated IT budget.</div>
+                <div><strong class="label">Problem:</strong> Engineering sprints were taking on requests without strict ROI checks or upfront dependency mapping, burning budget on rework and outsourced vendor hours.</div>
                 <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
-                <div><strong class="accent">Collaborative architecture &amp; Knowledge Bases (KBs):</strong> Leading solution engineering, I wired <strong>4 specialized agents via MCP (Model Context Protocol)</strong>: a <strong>Discovery Agent</strong> (scope &amp; user journeys), a <strong>Feasibility &amp; ROI Agent</strong> (financial business case), an <strong>Architecture &amp; Risk Agent</strong> (system dependencies), and a <strong>Technical Memory Agent</strong>. The entire workflow was anchored in curated <strong>enterprise Knowledge Bases with RAG</strong>, ensuring grounded, traceable, and <strong>hallucination-free</strong> specs prior to executive approval and dev handoff.</div>
+                <div><strong class="accent">Build:</strong> Wired <strong>5 specialized agents via MCP</strong> in Python and Microsoft Copilot Studio (Discovery, ROI, Architecture, Governance, and Technical Memory) over internal knowledge bases. The workflow validated business cases, filtered out low-ROI requests early, and handed off structured specs directly to <strong>Devin</strong> for autonomous coding after human sign-off.</div>
               </div>
               <div class="badge-row">
-                <span class="tech-badge">Collaborative Agents</span>
-                <span class="tech-badge">Grounded RAG KBs</span>
-                <span class="tech-badge">MCP (Model Context Protocol)</span>
-                <span class="tech-badge">LangGraph &amp; CrewAI</span>
-                <span class="tech-badge">Copilot Studio &amp; Python</span>
-                <span class="tech-badge">Human-in-the-Loop</span>
+                <span class="tech-badge">MCP Servers</span>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Copilot Studio</span>
+                <span class="tech-badge">Grounded RAG</span>
+                <span class="tech-badge">Devin SDLC</span>
               </div>
               </div>
             </div>
 
             <div class="case-impact-box">
-              <div class="impact-header">Financial impact &amp; agent roles</div>
-              <div class="impact-kpi-main">Millions saved in IT budget</div>
+              <div class="impact-header">Outcome</div>
+              <div class="impact-kpi-main">Cut headcount &amp; outsourced vendor hours</div>
               <ul class="impact-breakdown mobile-extra">
                 <li>
-                  <span class="metric-val">Collaborative agents (discovery, ROI, architecture &amp; memory)</span>
-                  <span class="metric-origin">Exchange context via MCP to validate financial return and filter out low-ROI scopes before coding begins.</span>
+                  <span class="metric-val">Upfront ROI &amp; dependency gate</span>
+                  <span class="metric-origin">Low-ROI requests filtered out before consuming engineering sprint capacity.</span>
                 </li>
                 <li>
-                  <span class="metric-val">Curated business Knowledge Bases with RAG</span>
-                  <span class="metric-origin">Anchor agents in real operating rules and legacy constraints, eliminating hallucinations in epics and acceptance criteria.</span>
+                  <span class="metric-val">Zero hallucinated specs</span>
+                  <span class="metric-origin">Agents constrained by curated internal KBs and legacy system rules.</span>
                 </li>
                 <li>
-                  <span class="metric-val">Auditable executive governance</span>
-                  <span class="metric-origin">Formal leadership sign-off on risks, dependencies, and capacity prior to sprint commitment.</span>
+                  <span class="metric-val">Direct Devin handoff</span>
+                  <span class="metric-origin">Structured technical specs passed straight to autonomous code implementation.</span>
                 </li>
               </ul>
             </div>
@@ -1478,38 +1558,38 @@
           <!-- Case 02 -->
           <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-02">
             <div>
-              <span class="case-kicker">02 / MULTIMODAL AI &amp; REAL-TIME FRAUD PREVENTION &bull; CHECKGOLPE.AI</span>
-              <h3 class="case-title">Parallel multi-agent orchestration for real-time anti-fraud forensics</h3>
+              <span class="case-kicker">02 / 0-TO-1 CONSUMER AI SYSTEM &bull; CHECKGOLPE.AI</span>
+              <h3 class="case-title">Parallel 4-agent Python pipeline catching WhatsApp scams in &lt;4s</h3>
               <div class="case-narrative">
-                <div><strong class="label">Context &amp; bottleneck:</strong> WhatsApp financial scams (tampered payment slips, fake bank call centers, account cloning, and phishing links) exploit victim urgency and cause irreversible losses before funds settle.</div>
+                <div><strong class="label">Problem:</strong> WhatsApp scams (tampered payment slips, fake bank call centers, phishing links) rely on urgency and cause irreversible losses before funds settle.</div>
                 <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
-                <div><strong class="accent">Agent architecture &amp; solution:</strong> Built from 0 to 1 in <strong>Python</strong> (LangGraph, CrewAI, OpenAI, Gemini, and Claude) with <strong>4 parallel specialist agents</strong>: a computer vision OCR agent for reading payment slips/screenshots, an audio &amp; social-engineering forensics agent, a domain &amp; corporate registry (CNPJ) validation agent, and a deterministic Arbiter Judge agent that consolidates evidence into a final verdict. Users forward a screenshot or voice note on WhatsApp and get a verdict in seconds—processed entirely in volatile RAM with zero data retention (LGPD/GDPR compliant).</div>
+                <div><strong class="accent">Build:</strong> Architected and shipped a 0-to-1 B2C fraud-detection system powered by a <strong>parallel 4-agent Python pipeline</strong> (Computer Vision OCR, Audio/Social-Engineering Analysis, Domain/Registry Validator, and Arbiter Judge) processing screenshots, voice notes, and payment slips strictly in volatile RAM with immediate post-verdict disposal (GDPR/LGPD compliant).</div>
               </div>
               <div class="badge-row">
-                <span class="tech-badge">Multimodal Agents</span>
-                <span class="tech-badge">MCP &amp; Tool Calling</span>
-                <span class="tech-badge">LangGraph &amp; CrewAI</span>
                 <span class="tech-badge">Python</span>
-                <span class="tech-badge">Zero-Retention RAM (LGPD/GDPR)</span>
+                <span class="tech-badge">LangGraph &amp; CrewAI</span>
+                <span class="tech-badge">Multimodal OCR &amp; Audio</span>
+                <span class="tech-badge">Tool Calling</span>
+                <span class="tech-badge">Zero-Retention RAM (GDPR/LGPD)</span>
               </div>
               </div>
             </div>
 
             <div class="case-impact-box">
-              <div class="impact-header">Performance &amp; architecture metrics</div>
-              <div class="impact-kpi-main">Under 4 seconds per forensic verdict</div>
+              <div class="impact-header">Outcome</div>
+              <div class="impact-kpi-main">&lt;4s verdict &bull; Zero-retention RAM</div>
               <ul class="impact-breakdown mobile-extra">
                 <li>
-                  <span class="metric-val">Parallel execution of 4 specialist agents</span>
-                  <span class="metric-origin">Source: simultaneous inspection of image, audio, URL reputation, and corporate registry in a single request.</span>
+                  <span class="metric-val">Parallel 4-agent execution</span>
+                  <span class="metric-origin">Image, audio, URL reputation, and company registry checked in one pass.</span>
                 </li>
                 <li>
-                  <span class="metric-val">Zero sensitive data retention (LGPD/GDPR)</span>
-                  <span class="metric-origin">Source: volatile in-memory processing with immediate wipe upon verdict delivery.</span>
+                  <span class="metric-val">Zero PII stored on disk</span>
+                  <span class="metric-origin">Volatile in-memory processing wiped immediately upon verdict delivery.</span>
                 </li>
                 <li>
-                  <span class="metric-val">Preventive block before transfer settlement</span>
-                  <span class="metric-origin">Source: native WhatsApp delivery with zero app download friction.</span>
+                  <span class="metric-val">Native WhatsApp delivery</span>
+                  <span class="metric-origin">Users forward a screenshot or voice note directly, with no app install.</span>
                 </li>
               </ul>
             </div>
@@ -1519,37 +1599,37 @@
           <!-- Case 03 -->
           <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-03">
             <div>
-              <span class="case-kicker">03 / PREDICTIVE &amp; PRESCRIPTIVE AI IN PAYMENTS &bull; ITAÚ UNIBANCO &amp; REDE</span>
-              <h3 class="case-title">Enterprise acquiring scale &amp; automated corporate pricing</h3>
+              <span class="case-kicker">03 / INDUSTRIAL CPQ ENGINE &bull; SYNAPSE</span>
+              <h3 class="case-title">Real-time industrial quoting, tax &amp; net margin engine</h3>
               <div class="case-narrative">
-                <div><strong class="label">Context &amp; bottleneck:</strong> Large corporate deals required complex pricing across acquiring rates, card scheme fees, interchange, and receivables anticipation. Manual quoting inflated proposal turnaround SLAs, slowed deal closures, and exposed the bank to margin erosion or lost strategic accounts.</div>
+                <div><strong class="label">Problem:</strong> Industrial quoting relied on disconnected spreadsheets across sales, engineering, and cost accounting, taking up to 3 days per quote and exposing deals to tax and margin errors.</div>
                 <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
-                <div><strong class="accent">Architecture &amp; solution (predictive &amp; prescriptive AI):</strong> Engineered <strong>enterprise payment solutions</strong> (acquiring, dynamic interchange/scheme fee pass-through, on-us/off-us routing, and receivables anticipation) combining <strong>Predictive AI</strong> (Python and AWS SageMaker ML models for price elasticity and conversion propensity) with <strong>Prescriptive AI</strong> (automated rate and net-margin recommendation engine) embedded into the deal workflow.</div>
+                <div><strong class="accent">Build:</strong> Unified commercial, engineering, and cost accounting workflows onto API-driven interfaces backed by a <strong>central Python calculation engine</strong>. Automatically validates bill-of-materials inputs, multi-tier tax rules, and unit P&amp;L with locked minimum margin guardrails prior to proposal delivery.</div>
               </div>
               <div class="badge-row">
-                <span class="tech-badge">Payments &amp; Acquiring</span>
-                <span class="tech-badge">Dynamic Pricing</span>
-                <span class="tech-badge">Machine Learning (Python &amp; SageMaker)</span>
-                <span class="tech-badge">Quote Automation</span>
+                <span class="tech-badge">CPQ Architecture</span>
+                <span class="tech-badge">Python Rule Engine</span>
+                <span class="tech-badge">Real-Time Net P&amp;L</span>
+                <span class="tech-badge">REST APIs</span>
               </div>
               </div>
             </div>
 
             <div class="case-impact-box">
-              <div class="impact-header">Financial impact &amp; where the numbers come from</div>
-              <div class="impact-kpi-main">Scaled from R$ 200K to R$ 20B / month</div>
+              <div class="impact-header">Outcome</div>
+              <div class="impact-kpi-main">Quote cycle cut from 3 days to real time</div>
               <ul class="impact-breakdown mobile-extra">
                 <li>
-                  <span class="metric-val">Expanded from 2 to 70+ Tier-1 enterprise accounts (35%+ share)</span>
-                  <span class="metric-origin">Source: new acquiring products and competitive dynamic pricing for large corporate accounts.</span>
+                  <span class="metric-val">Single source of truth</span>
+                  <span class="metric-origin">Sales, engineering, and finance read from one centralized cost and tax engine.</span>
                 </li>
                 <li>
-                  <span class="metric-val">110M+ monthly transactions</span>
-                  <span class="metric-origin">Source: consolidated transaction volume across major retail and industrial clients.</span>
+                  <span class="metric-val">Locked minimum margin guardrails</span>
+                  <span class="metric-origin">BOM costs, tax rules, and overhead enforced before any quote goes out.</span>
                 </li>
                 <li>
-                  <span class="metric-val">70% reduction in large-deal quoting SLA</span>
-                  <span class="metric-origin">Source: end-to-end automation of margin simulation and pricing approvals.</span>
+                  <span class="metric-val">Pre-signature P&amp;L visibility</span>
+                  <span class="metric-origin">Instant unit-economics breakdown for commercial leadership approval.</span>
                 </li>
               </ul>
             </div>
@@ -1559,37 +1639,117 @@
           <!-- Case 04 -->
           <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-04">
             <div>
-              <span class="case-kicker">04 / PRESCRIPTIVE AI, CPQ &amp; MARGIN ENGINEERING &bull; SYNAPSE</span>
-              <h3 class="case-title">Unifying sales, engineering, and costing with real-time unit P&amp;L</h3>
+              <span class="case-kicker">04 / B2B TECH &amp; LOYALTY PLATFORM &bull; UNIT ECONOMICS</span>
+              <h3 class="case-title">Multi-dimensional P&amp;L &amp; zero-timesheet cost allocation engine</h3>
               <div class="case-narrative">
-                <div><strong class="label">Context &amp; bottleneck:</strong> Industrial quoting relied on manual handoffs and disconnected spreadsheets across sales, engineering, and cost accounting—taking up to 3 days per quote and exposing orders to tax errors or margin leakage.</div>
+                <div><strong class="label">Problem:</strong> Leadership lacked true unit economics across 6 business pillars, 10 service lines, and 110+ active projects without imposing manual timesheets on engineering teams.</div>
                 <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
-                <div><strong class="accent">Architecture &amp; solution:</strong> Unified operations across three role-specific interfaces (<strong>Sales, Engineering, and Costing</strong>) connected via API to a central <strong>Python calculation engine</strong> that validates bill-of-materials inputs, applies tax rules (IPI and Simples Nacional), and computes <strong>net P&amp;L per order in real time</strong> before sign-off.</div>
+                <div><strong class="accent">Build:</strong> Engineered an algorithmic cost allocation and 14-line managerial P&amp;L engine in Python. Consolidated <strong>3,581 cash ledger entries into 668 deterministic allocation rules</strong>, uncovering <strong>+$720K</strong> in cash-generating units while isolating <strong>-$325K</strong> in margin-bleeding lines (including cloud hosting running at 2x service revenue) to guide immediate repricing.</div>
               </div>
               <div class="badge-row">
-                <span class="tech-badge">Industrial Manufacturing</span>
-                <span class="tech-badge">CPQ Architecture</span>
-                <span class="tech-badge">Python Margin Engine</span>
-                <span class="tech-badge">Real-Time Net P&amp;L</span>
+                <span class="tech-badge">Python Calculation Engine</span>
+                <span class="tech-badge">Unit Economics</span>
+                <span class="tech-badge">Cost Allocation</span>
+                <span class="tech-badge">SQL &amp; Ledger ETL</span>
               </div>
               </div>
             </div>
 
             <div class="case-impact-box">
-              <div class="impact-header">Operational impact &amp; where the numbers come from</div>
-              <div class="impact-kpi-main">From 3 days to real time (protected margins)</div>
+              <div class="impact-header">Outcome</div>
+              <div class="impact-kpi-main">3,581 ledger entries mapped &bull; Zero timesheets</div>
               <ul class="impact-breakdown mobile-extra">
                 <li>
-                  <span class="metric-val">Zero latency between engineering and sales teams</span>
-                  <span class="metric-origin">Source: three operational front-ends consuming a single centralized cost and tax engine.</span>
+                  <span class="metric-val">+$720K cash-generating units surfaced</span>
+                  <span class="metric-origin">Isolated high-margin service lines across 110+ projects using 668 deterministic rules.</span>
                 </li>
                 <li>
-                  <span class="metric-val">Automated tax and margin guardrails per order</span>
-                  <span class="metric-origin">Source: real-time calculation of IPI, Simples Nacional, and industrial overhead before quoting.</span>
+                  <span class="metric-val">-$325K margin-bleeding lines isolated</span>
+                  <span class="metric-origin">Flagged contracts where cloud hosting cost ran at 2x service revenue for repricing.</span>
                 </li>
                 <li>
-                  <span class="metric-val">Pre-signature P&amp;L visibility</span>
-                  <span class="metric-origin">Source: immediate unit-economics breakdown for commercial leadership approval.</span>
+                  <span class="metric-val">Zero manual timesheet friction</span>
+                  <span class="metric-origin">14-line managerial P&amp;L generated directly from operational and ledger telemetry.</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="mobile-more-btn" data-show="see more" data-hide="see less" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> see more</button>
+          </article>
+
+          <!-- Case 05 -->
+          <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-05">
+            <div>
+              <span class="case-kicker">05 / CORPORATE ACQUIRING &amp; PAYMENT SYSTEMS &bull; ITAÚ / REDE</span>
+              <h3 class="case-title">Dynamic pricing &amp; automated SOX billing controls at US$ 4B/mo</h3>
+              <div class="case-narrative">
+                <div><strong class="label">Problem:</strong> Enterprise acquiring deals required complex pricing across interchange, scheme fees, and receivables anticipation, while legacy batch jobs created billing leaks and SOX audit findings.</div>
+                <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div><strong class="accent">Build:</strong> Consolidated <strong>83 legacy routines into 8 structured AWS pipelines</strong> (Lambda, S3, EC2) paired with Python/SageMaker dynamic pricing engines and automated billing guardrails across <strong>210K+ audited transactions</strong>.</div>
+              </div>
+              <div class="badge-row">
+                <span class="tech-badge">Payments &amp; Acquiring</span>
+                <span class="tech-badge">Dynamic Pricing</span>
+                <span class="tech-badge">AWS (Lambda, S3, EC2)</span>
+                <span class="tech-badge">SOX Rule Controls</span>
+              </div>
+              </div>
+            </div>
+
+            <div class="case-impact-box">
+              <div class="impact-header">Outcome</div>
+              <div class="impact-kpi-main">110M+ tx/mo &bull; SOX 14 &rarr; 1 &bull; US$ 5.4M+ recovered</div>
+              <ul class="impact-breakdown mobile-extra">
+                <li>
+                  <span class="metric-val">Scaled from US$ 40K to US$ 4B/month (70+ Tier-1 accounts)</span>
+                  <span class="metric-origin">35%+ market share with 70% faster enterprise quote turnaround SLA.</span>
+                </li>
+                <li>
+                  <span class="metric-val">SOX audit findings reduced from 14 to 1</span>
+                  <span class="metric-origin">Automated billing guardrails enforcing fee rules across 210K+ audited transactions.</span>
+                </li>
+                <li>
+                  <span class="metric-val">US$ 5.4M+ recovered directly to cash</span>
+                  <span class="metric-origin">Fee discrepancy audits paired with a self-service debt renegotiation portal.</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="mobile-more-btn" data-show="see more" data-hide="see less" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> see more</button>
+          </article>
+
+          <!-- Case 06 -->
+          <article class="exec-case-card reveal mobile-collapsible collapsed" id="case-06">
+            <div>
+              <span class="case-kicker">06 / MEDICAL EQUIPMENT &amp; FIELD SERVICE &bull; EXECUTIVE BI</span>
+              <h3 class="case-title">Zero-double-entry operational BI &amp; cash-cycle scoreboards</h3>
+              <div class="case-narrative">
+                <div><strong class="label">Problem:</strong> Unbilled work orders, untracked road transit time, and 45-to-60-day payment terms were eroding field-service cash flow inside a legacy ERP setup.</div>
+                <div class="mobile-extra" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div><strong class="accent">Build:</strong> Crossed legacy ERP work orders with GPS travel and expense logs into executive BI dashboards and a parametric tax sensitivity simulator without altering ERP screens or forcing duplicate data entry.</div>
+              </div>
+              <div class="badge-row">
+                <span class="tech-badge">Power BI &amp; SQL</span>
+                <span class="tech-badge">Python ETL</span>
+                <span class="tech-badge">ERP + GPS Overlay</span>
+                <span class="tech-badge">Cash-Cycle Analytics</span>
+              </div>
+              </div>
+            </div>
+
+            <div class="case-impact-box">
+              <div class="impact-header">Outcome</div>
+              <div class="impact-kpi-main">400+ stalled work orders surfaced</div>
+              <ul class="impact-breakdown mobile-extra">
+                <li>
+                  <span class="metric-val">68% productive on-site vs. 32% road transit</span>
+                  <span class="metric-origin">Isolated true technician utilization by joining ERP timestamps with GPS telemetry.</span>
+                </li>
+                <li>
+                  <span class="metric-val">400+ stalled unbilled work orders unlocked</span>
+                  <span class="metric-origin">Surfaced stuck billing queues without changing a single screen in the legacy ERP.</span>
+                </li>
+                <li>
+                  <span class="metric-val">Contract-level warranty &amp; cash-erosion visibility</span>
+                  <span class="metric-origin">Flagged warranty loss ratios and 45-to-60-day payment-term drag per account.</span>
                 </li>
               </ul>
             </div>
@@ -1600,13 +1760,14 @@
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- Contact & Engagement Model -->
     <section id="contact">
       <div class="container">
         <div class="cta-box reveal">
           <div class="cta-text">
-            <h2>Let&rsquo;s talk about AI engineering, data platforms, or product architecture.</h2>
-            <p>São Paulo, Brazil (GMT-3 &bull; EST/PST Overlap) &bull; +55 (11) 99942-6168 &bull; alexandre.silva-moreno@outlook.com</p>
+            <h2>Start with a focused 1-to-2-week discovery or working PoC.</h2>
+            <p class="cta-sub">I plug into your existing stack under NDA and deliver a working Python/MCP prototype, architecture blueprint, or unit-economics engine fast.</p>
+            <p class="cta-meta">São Paulo, Brazil (GMT-3 &bull; US &amp; EU Timezone Overlap) &bull; +55 (11) 99942-6168 &bull; alexandre.silva-moreno@outlook.com</p>
           </div>
           <div class="cta-buttons">
             <a href="mailto:alexandre.silva-moreno@outlook.com" class="btn-primary">Send Email</a>
