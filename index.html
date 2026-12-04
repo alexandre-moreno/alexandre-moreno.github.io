@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Alexandre Moreno, especialista em engenharia de IA, dados e estratégia de negócios.">
 <meta name="author" content="Alexandre Moreno">
+<link rel="alternate" hreflang="pt-BR" href="https://alexandre-moreno.github.io/" />
+<link rel="alternate" hreflang="en" href="https://alexandre-moreno.github.io/en/" />
 <title>alexandre.moreno | Engenharia de IA, dados e negócios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +88,13 @@
     gap: 1rem;
   }
 
+  .nav-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
   .brand {
     font-family: 'JetBrains Mono', monospace;
     font-size: 1rem;
@@ -109,7 +118,7 @@
     gap: 1.75rem;
   }
 
-  .nav-links a {
+  .nav-links a:not(.lang-pill) {
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--text-muted);
@@ -119,7 +128,7 @@
     transition: color 200ms ease-out;
   }
 
-  .nav-links a::after {
+  .nav-links a:not(.lang-pill)::after {
     content: "";
     position: absolute;
     left: 0;
@@ -130,12 +139,34 @@
     transition: width 220ms ease-out;
   }
 
-  .nav-links a:hover {
+  .nav-links a:not(.lang-pill):hover {
     color: var(--accent-main);
   }
 
-  .nav-links a:hover::after {
+  .nav-links a:not(.lang-pill):hover::after {
     width: 100%;
+  }
+
+  .lang-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-main);
+    background-color: rgba(217, 138, 95, 0.12);
+    border: 1px solid rgba(217, 138, 95, 0.45);
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+
+  .lang-pill:hover {
+    background-color: rgba(217, 138, 95, 0.24);
+    border-color: var(--accent-main);
+  }
+
+  .lang-pill-mobile {
+    display: none;
   }
 
   /* ==================== BUTTONS ==================== */
@@ -437,7 +468,7 @@
     color: var(--accent-main);
   }
 
-  /* Formação & Certificações Executivas (Tipografia limpa e autoritativa, sem caixinhas infantis) */
+  /* Formação & Certificações Executivas */
   .edu-list {
     list-style: none;
     display: flex;
@@ -470,7 +501,7 @@
     line-height: 1.4;
   }
 
-  /* ==================== CASES EXECUTIVOS (CARDS LIMPOS DE P&L E GOVERNANÇA) ==================== */
+  /* ==================== CASES EXECUTIVOS ==================== */
   .cases-grid {
     display: flex;
     flex-direction: column;
@@ -531,7 +562,6 @@
     font-weight: 600;
   }
 
-  /* Painel Direito do Case: Big Numbers + Origem do Resultado */
   .case-impact-box {
     background-color: var(--bg-primary);
     border: 1px solid var(--border-subtle);
@@ -647,7 +677,6 @@
     }
   }
 
-  /* Controle de expansão exclusivo para mobile */
   .mobile-more-btn {
     display: none;
   }
@@ -677,7 +706,7 @@
     .nav-inner {
       padding: 0.7rem 1rem;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       gap: 0.5rem;
     }
 
@@ -687,6 +716,11 @@
 
     .nav-links {
       display: none !important;
+    }
+
+    .lang-pill-mobile {
+      display: inline-flex;
+      align-items: center;
     }
 
     section {
@@ -809,7 +843,6 @@
       padding-left: 0.85rem;
     }
 
-    /* Recolhe blocos secundários no mobile mantendo o essencial sempre visível */
     .mobile-collapsible.collapsed .mobile-extra {
       display: none !important;
     }
@@ -876,7 +909,6 @@
       font-size: 0.82rem;
     }
 
-    /* Mantém a ordem natural (Título primeiro, depois narrativa e impacto) para não perder a referência visual ao expandir */
     .exec-case-card {
       display: flex;
       flex-direction: column;
@@ -950,7 +982,7 @@
     }
   }
 
-  /* ==================== PRINT / PDF EXECUTIVO (ZERO BURACOS EM A4) ==================== */
+  /* ==================== PRINT / PDF EXECUTIVO ==================== */
   @media print {
     @page {
       size: A4 portrait;
@@ -969,12 +1001,10 @@
       padding: 0 !important;
     }
 
-    /* Oculta barra de navegação, botões e o bloco final de CTA no PDF */
     .navbar, .btn-ghost, .btn-primary, .hero-actions, .cta-buttons, #contato {
       display: none !important;
     }
 
-    /* Exibe cabeçalho compacto de contato no topo exclusivo para o PDF */
     .print-contact-header {
       display: flex !important;
       justify-content: space-between;
@@ -1083,7 +1113,6 @@
       margin-bottom: 10pt !important;
     }
 
-    /* Permite quebra natural dentro de cards longos (como Itaú 15 anos) para eliminar o buraco branco na página 1 */
     .exp-card {
       background-color: #FFFFFF !important;
       border: 1px solid #D4D4D8 !important;
@@ -1220,14 +1249,18 @@
   <!-- Navegação -->
   <nav class="navbar" aria-label="Navegação principal">
     <div class="nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-prompt">&gt;_</span> alexandre.moreno
-      </a>
+      <div class="nav-top-row">
+        <a href="#top" class="brand">
+          <span class="brand-prompt">&gt;_</span> alexandre.moreno
+        </a>
+        <a href="/en/" class="lang-pill lang-pill-mobile" title="English version">EN</a>
+      </div>
       <div class="nav-links">
         <a href="#experiencia">Trajetória</a>
         <a href="#stack">Competências e formação</a>
         <a href="#projetos">Cases e resultados</a>
         <a href="#contato">Contato</a>
+        <a href="/en/" class="lang-pill" title="English version">EN</a>
       </div>
     </div>
   </nav>
@@ -1504,7 +1537,7 @@
                 </li>
               </ul>
             </div>
-                      <button type="button" class="mobile-more-btn" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> ver mais</button>
+            <button type="button" class="mobile-more-btn" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> ver mais</button>
           </article>
 
           <!-- Case 02 -->
@@ -1545,7 +1578,7 @@
                 </li>
               </ul>
             </div>
-                      <button type="button" class="mobile-more-btn" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> ver mais</button>
+            <button type="button" class="mobile-more-btn" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> ver mais</button>
           </article>
 
           <!-- Case 03 -->
@@ -1585,7 +1618,7 @@
                 </li>
               </ul>
             </div>
-                      <button type="button" class="mobile-more-btn" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> ver mais</button>
+            <button type="button" class="mobile-more-btn" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> ver mais</button>
           </article>
 
           <!-- Case 04 -->
@@ -1625,7 +1658,7 @@
                 </li>
               </ul>
             </div>
-                      <button type="button" class="mobile-more-btn" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> ver mais</button>
+            <button type="button" class="mobile-more-btn" onclick="toggleMobileCard(this)"><span class="btn-plus">+</span> ver mais</button>
           </article>
 
         </div>
